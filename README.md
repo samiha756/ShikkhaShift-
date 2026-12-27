@@ -4,6 +4,8 @@
 
 An interactive, concept-stage demonstration of responsible AI use in Bangladesh's education system. The project explores how AI can support critical thinking, transparent assessment and teacher readiness rather than replace student reasoning.
 
+https://samiha756.github.io/ShikkhaShift-/
+
 ## Prototype features
 - Student learning lab with prewritten inquiry questions for three topics.
 - Reflection self-check for claims, evidence and alternative explanations.
