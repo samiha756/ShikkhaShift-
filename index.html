@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShikkhaShift | Responsible AI in Education</title>
+<style>
+:root{--navy:#142b4a;--blue:#2864dc;--sky:#eaf2ff;--mint:#e7f7ef;--ink:#1d2939;--muted:#667085;--line:#e4e7ec;--paper:#f7f9fc;--white:#fff;--gold:#f4b942}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,"Noto Sans Bengali","Nirmala UI",sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#142b4a,#2457a7);color:white;padding:24px 18px 28px}
+.wrap{max-width:1080px;margin:auto}.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:10px 0}header p{max-width:700px;margin:0;color:#e5edff}
+.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff44;padding:5px 10px;border-radius:999px;font-size:12px;margin-top:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px auto 0;padding:0 18px;max-width:1080px}
+nav button{border:1px solid var(--line);background:white;padding:10px 14px;border-radius:12px;font-weight:700;color:var(--navy);cursor:pointer}
+nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
+main{max-width:1080px;margin:20px auto;padding:0 18px 36px}.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 4px 18px #12294a08}
+.card h2,.card h3{margin-top:0;color:var(--navy)}.eyebrow{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.hero-card{background:var(--sky);border-color:#d8e5ff}.muted{color:var(--muted)}.small{font-size:13px}.label{display:block;font-weight:700;margin:12px 0 6px}
+select,textarea,input[type=text]{width:100%;padding:11px 12px;border:1px solid #cfd6e4;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.btn{background:var(--blue);color:white;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer;margin-top:10px}.btn.secondary{background:#eaf2ff;color:var(--navy);border:1px solid #d8e5ff}.result{background:#f7f9ff;border:1px solid #dbe5ff;border-radius:12px;padding:14px;margin-top:14px;display:none}.result.show{display:block}
+.question{border-left:4px solid var(--gold);padding:10px 14px;background:#fff9e9;border-radius:0 10px 10px 0;margin:14px 0}
+.rubric-row{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.rubric-row:last-child{border-bottom:0}
+.score{font-size:28px;font-weight:800;color:var(--blue)}.meter{height:8px;background:#e9edf5;border-radius:99px;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.checkline{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.checkline input{margin-top:6px;transform:scale(1.15)}.callout{padding:13px 15px;background:var(--mint);border:1px solid #c8ead8;border-radius:12px;margin:12px 0}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.rubric-row{grid-template-columns:1fr 100px}nav button{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">ShikkhaShift · Policy Hackathon 2026</div>
+  <h1>AI যেন শিক্ষার্থীর হয়ে চিন্তা না করে—<br>তাকে আরও ভালোভাবে চিন্তা করতে সাহায্য করে।</h1>
+  <p>বাংলাদেশের শিক্ষার জন্য একটি ধারণামূলক prototype: শিক্ষার্থীর critical thinking, স্বচ্ছ মূল্যায়ন এবং শিক্ষক প্রশিক্ষণ—এক জায়গায়।</p>
+  <span class="pill">DEMO PROTOTYPE · নমুনা কার্যক্রম, সরকারি নীতিমালা নয়</span>
+</div></header>
+<nav aria-label="মূল বিভাগ">
+  <button class="active" data-tab="student">১. শিক্ষার্থী</button>
+  <button data-tab="assessment">২. মূল্যায়ন</button>
+  <button data-tab="teacher">৩. শিক্ষক প্রশিক্ষণ</button>
+  <button data-tab="about">আমাদের নীতি</button>
+</nav>
+<main>
+<section id="student" class="panel active">
+  <div class="grid">
+    <div class="card hero-card">
+      <div class="eyebrow">Student learning lab</div>
+      <h2>উত্তর মুখস্থ নয়—প্রশ্ন করতে শেখো</h2>
+      <p>একটি বিষয় বেছে নাও। এই demo তোমাকে সরাসরি তৈরি উত্তর না দিয়ে অনুসন্ধানের প্রশ্ন দেখাবে।</p>
+      <label class="label" for="topic">বিষয় নির্বাচন</label>
+      <select id="topic">
+        <option value="war">দ্বিতীয় বিশ্বযুদ্ধ</option>
+        <option value="climate">জলবায়ু পরিবর্তন</option>
+        <option value="ai">শিক্ষায় AI</option>
+      </select>
+      <button class="btn" id="startLesson">আমার চিন্তার যাত্রা শুরু</button>
+      <div class="result" id="lessonResult" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Think like a researcher</div>
+      <h2>৪ ধাপে গভীরভাবে ভাবো</h2>
+      <ol>
+        <li><b>কী ঘটেছে?</b> মূল ঘটনা বা ধারণা নিজের ভাষায় বলো।</li>
+        <li><b>কেন ঘটেছে?</b> সম্ভাব্য কারণগুলো খুঁজে দেখো।</li>
+        <li><b>কী প্রমাণ আছে?</b> অন্তত দুটি নির্ভরযোগ্য উৎস মিলিয়ে দেখো।</li>
+        <li><b>আর কী ব্যাখ্যা হতে পারে?</b> অন্য দৃষ্টিভঙ্গি বিবেচনা করো।</li>
+      </ol>
+      <div class="callout small">টিপ: AI-এর উত্তরকে চূড়ান্ত সত্য ধরে নিও না। তথ্য, তারিখ ও উদ্ধৃতি নির্ভরযোগ্য উৎসে যাচাই করো।</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>নিজের বিশ্লেষণ লিখে দেখো</h3>
+    <p class="muted small">এই অংশটি তোমার চিন্তাকে গুছিয়ে নেওয়ার জন্য। লেখা কোথাও পাঠানো বা সংরক্ষণ করা হয় না।</p>
+    <label class="label" for="reflection">আমার প্রশ্ন / যুক্তি / প্রমাণ</label>
+    <textarea id="reflection" placeholder="আমি মনে করি... কারণ... আমার প্রমাণ হলো... তবে অন্য ব্যাখ্যা হতে পারে..."></textarea>
+    <button class="btn secondary" id="reflectionHelp">আমার লেখার জন্য self-check দেখাও</button>
+    <div class="result" id="reflectionResult"></div>
+  </div>
+</section>
+
+<section id="assessment" class="panel">
+  <div class="grid">
+    <div class="card">
+      <div class="eyebrow">Teacher assessment lab</div>
+      <h2>স্বচ্ছ ও ন্যায্য মূল্যায়ন রুব্রিক</h2>
+      <p>শিক্ষকেরা একটি নমুনা কাজ মূল্যায়নের সময় প্রতিটি মানদণ্ডে ০–৪ স্কোর বেছে নিতে পারেন। এটি demonstration rubric—সরকারি নীতিমালা নয়।</p>
+      <div id="rubrics"></div>
+      <div class="callout"><div class="muted small">মোট নমুনা স্কোর</div><div class="score"><span id="totalScore">0</span> / 20</div><div class="meter"><span id="scoreMeter"></span></div></div>
+      <button class="btn secondary" id="resetScores">স্কোর রিসেট</button>
+    </div>
+    <div class="card">
+      <h2>AI ব্যবহারের স্বচ্ছ ঘোষণা</h2>
+      <p>শিক্ষার্থী কাজ জমা দেওয়ার সময় নিজের AI ব্যবহারের ধরন জানাতে পারে। AI ব্যবহার নিজে থেকে অসদাচরণের প্রমাণ নয়; প্রতিষ্ঠানের নীতি ও কাজের ধরন অনুযায়ী বিবেচনা করতে হবে।</p>
+      <label class="label" for="aiUse">এই কাজে AI কীভাবে ব্যবহার করেছি?</label>
+      <select id="aiUse">
+        <option>AI ব্যবহার করিনি</option>
+        <option>ধারণা বুঝতে বা প্রশ্ন তৈরি করতে ব্যবহার করেছি</option>
+        <option>ভাষা/ব্যাকরণ উন্নত করতে ব্যবহার করেছি</option>
+        <option>খসড়া তৈরি বা বিশ্লেষণে ব্যবহার করেছি</option>
+      </select>
+      <label class="label" for="verify">AI-এর দেওয়া তথ্য কীভাবে যাচাই করেছি?</label>
+      <textarea id="verify" placeholder="যেমন: পাঠ্যবই ও নির্ভরযোগ্য উৎসের সঙ্গে মিলিয়েছি..."></textarea>
+      <button class="btn" id="makeDisclosure">আমার ঘোষণা তৈরি করো</button>
+      <div class="result" id="disclosureResult"></div>
+      <p class="muted small">গুরুত্বপূর্ণ: AI detector একা ব্যবহার করে কোনো শিক্ষার্থীকে দোষী সাব্যস্ত করা উচিত নয়। শিক্ষার্থীর ব্যাখ্যা, প্রক্রিয়া ও প্রাসঙ্গিক প্রমাণ বিবেচনা করা দরকার।</p>
+    </div>
+  </div>
+</section>
+
+<section id="teacher" class="panel">
+  <div class="grid">
+    <div class="card hero-card">
+      <div class="eyebrow">Teacher readiness</div>
+      <h2>শিক্ষকদের জন্য AI literacy mini-course</h2>
+      <p>একটি ছোট checklist দিয়ে নিজের প্রস্তুতি যাচাই করুন। এটি প্রশিক্ষণের বিকল্প নয়; প্রশিক্ষণের সম্ভাব্য বিষয়গুলোর demo।</p>
+      <div id="trainingChecks">
+        <label class="checkline"><input type="checkbox"> AI-এর উত্তর ভুল বা পক্ষপাতদুষ্ট হতে পারে—তা যাচাই করতে পারি।</label>
+        <label class="checkline"><input type="checkbox"> শিক্ষার্থীর ব্যক্তিগত তথ্য AI tool-এ দেওয়ার ঝুঁকি বুঝি।</label>
+        <label class="checkline"><input type="checkbox"> AI-সহায়তায় তৈরি কাজের জন্য স্পষ্ট নির্দেশনা দিতে পারি।</label>
+        <label class="checkline"><input type="checkbox"> মুখস্থের বদলে যুক্তি, প্রমাণ ও ব্যাখ্যা মূল্যায়ন করতে পারি।</label>
+        <label class="checkline"><input type="checkbox"> ইন্টারনেট বা ডিভাইস-সুবিধা কম এমন শিক্ষার্থীর বিকল্প ব্যবস্থা ভাবতে পারি।</label>
+      </div>
+      <button class="btn" id="trainingProgress">আমার প্রস্তুতির সারাংশ</button>
+      <div class="result" id="trainingResult"></div>
+    </div>
+    <div class="card">
+      <h2>প্রশিক্ষণের ৩টি মূলনীতি</h2>
+      <h3>১. যাচাই করুন</h3><p>তথ্য, উৎস, পক্ষপাত ও ভুল উত্তর যাচাই না করে AI-এর ফল ব্যবহার করবেন না।</p>
+      <h3>২. গোপনীয়তা রক্ষা করুন</h3><p>অনুমতি ছাড়া শিক্ষার্থীর নাম, ফলাফল বা শনাক্তযোগ্য ব্যক্তিগত তথ্য AI tool-এ দেবেন না।</p>
+      <h3>৩. শেখাকে অগ্রাধিকার দিন</h3><p>AI-কে পরিকল্পনা, ব্যাখ্যা ও feedback-এর সহায়ক হিসেবে ব্যবহার করুন; শিক্ষক-শিক্ষার্থীর বিচারবোধের বিকল্প হিসেবে নয়।</p>
+      <div class="callout small">পরবর্তী সংস্করণে স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের জন্য আলাদা প্রশিক্ষণপথ তৈরি করা যেতে পারে।</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="panel">
+  <div class="grid">
+    <div class="card">
+      <div class="eyebrow">ShikkhaShift policy principles</div>
+      <h2>আমাদের প্রস্তাবের ভিত্তি</h2>
+      <ul>
+        <li><b>Critical thinking:</b> প্রশ্ন করা, যুক্তি দেওয়া ও প্রমাণ যাচাই।</li>
+        <li><b>Fair assessment:</b> স্পষ্ট মানদণ্ড ও শিক্ষার্থীর কাজের স্বচ্ছতা।</li>
+        <li><b>Teacher readiness:</b> ব্যবহারিক প্রশিক্ষণ ও পেশাগত সহায়তা।</li>
+        <li><b>Equity:</b> শহর-গ্রাম ও প্রযুক্তিতে প্রবেশাধিকারের ব্যবধান বিবেচনা।</li>
+        <li><b>Privacy & safety:</b> ব্যক্তিগত তথ্যের সুরক্ষা ও দায়িত্বশীল ব্যবহার।</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>এটি কী—আর কী নয়?</h2>
+      <p><b>এটি:</b> নীতিগত প্রস্তাবটি বোঝানোর জন্য একটি প্রাথমিক, interactive demonstration।</p>
+      <p><b>এটি নয়:</b> live AI tutor, সরকারি অনুমোদিত assessment system, অথবা শিক্ষার্থীদের তথ্য সংরক্ষণকারী বাস্তব প্ল্যাটফর্ম।</p>
+      <p>এখনকার demo-তে AI-এর উত্তরগুলো আগে থেকে লেখা উদাহরণ। পরবর্তী পর্যায়ে চাইলে live AI যুক্ত করা যাবে, তবে নিরাপত্তা, খরচ ও গোপনীয়তা বিবেচনা করে।</p>
+      <div class="callout small"><b>Prototype-এর লক্ষ্য:</b> কীভাবে একটি দায়িত্বশীল AI-in-education framework বাস্তবে শিক্ষার্থী ও শিক্ষককে সাহায্য করতে পারে, তা দেখানো।</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>ShikkhaShift · Policy Hackathon 2026 · Prototype for discussion, not an official policy</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(btn=>btn.addEventListener('click',()=>{
+  tabs.forEach(b=>b.classList.toggle('active',b===btn));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+const lessonData={
+ war:{title:'দ্বিতীয় বিশ্বযুদ্ধ: কারণ ও প্রেক্ষাপট',qs:['যুদ্ধের পেছনে কোন দীর্ঘমেয়াদি কারণগুলো কাজ করেছিল?','ভার্সাই চুক্তি, অর্থনৈতিক সংকট ও উগ্র জাতীয়তাবাদের ভূমিকা কী ছিল?','তোমার ব্যাখ্যাকে সমর্থন করতে কোন দুইটি নির্ভরযোগ্য উৎস ব্যবহার করবে?','শুধু একটি কারণ দিয়ে যুদ্ধ ব্যাখ্যা করা কি যথেষ্ট? কেন?'],note:'এটি শেখার প্রশ্নের নমুনা, সম্পূর্ণ ঐতিহাসিক উত্তর নয়। তথ্য যাচাইয়ের জন্য পাঠ্যবই ও নির্ভরযোগ্য ইতিহাস-উৎস ব্যবহার করো।'},
+ climate:{title:'জলবায়ু পরিবর্তন: কারণ, প্রমাণ ও প্রভাব',qs:['মানবসৃষ্ট উষ্ণায়নের পক্ষে কী প্রমাণ রয়েছে?','কোন জনগোষ্ঠী বেশি ঝুঁকিতে এবং কেন?','দুটি নির্ভরযোগ্য উৎসের তথ্য কীভাবে মিলিয়ে দেখবে?','সমাধানের ক্ষেত্রে কার কী দায়িত্ব থাকা উচিত?'],note:'স্থানীয় উদাহরণ ব্যবহার করো এবং তথ্যের তারিখ ও উৎস যাচাই করো।'},
+ ai:{title:'শিক্ষায় AI: সুযোগ ও ঝুঁকি',qs:['AI কোন ধরনের শেখায় সহায়তা করতে পারে?','ভুল তথ্য বা অতিনির্ভরতার ঝুঁকি কী?','কোন তথ্য বা প্রমাণ দিয়ে এর কার্যকারিতা যাচাই করবে?','শহর ও গ্রামের শিক্ষার্থীদের জন্য সমান সুযোগ কীভাবে নিশ্চিত করা যায়?'],note:'একটি মতকে চূড়ান্ত সত্য ধরে নিও না; সুবিধা ও ঝুঁকি দুটোই বিশ্লেষণ করো।'}
+};
+document.getElementById('startLesson').addEventListener('click',()=>{
+ const d=lessonData[document.getElementById('topic').value];
+ document.getElementById('lessonResult').innerHTML='<b>'+d.title+'</b><ol>'+d.qs.map(q=>'<li>'+q+'</li>').join('')+'</ol><p class="small muted">'+d.note+'</p>';
+ document.getElementById('lessonResult').classList.add('show');
+});
+document.getElementById('reflectionHelp').addEventListener('click',()=>{
+ const t=document.getElementById('reflection').value.trim();
+ const el=document.getElementById('reflectionResult');
+ el.innerHTML=t?'<b>নিজে যাচাই করো:</b><ul><li>আমি কি স্পষ্ট দাবি করেছি?</li><li>দাবির পক্ষে প্রমাণ বা উৎস দিয়েছি?</li><li>বিকল্প ব্যাখ্যা বিবেচনা করেছি?</li><li>কোন অংশটি এখনো যাচাই করা দরকার?</li></ul>':'প্রথমে তোমার নিজের যুক্তি বা প্রশ্ন লিখো। তারপর self-check ব্যবহার করো।';
+ el.classList.add('show');
+});
+const criteria=[
+ ['বিষয় বোঝা','মূল ধারণা সঠিকভাবে ব্যাখ্যা করেছে'],
+ ['যুক্তি ও বিশ্লেষণ','কারণ ও ফলাফলের সম্পর্ক দেখিয়েছে'],
+ ['প্রমাণ ও উৎস','বিশ্বস্ত প্রমাণ ব্যবহার ও যাচাই করেছে'],
+ ['নিজস্ব চিন্তা','নিজের ভাষায় ব্যাখ্যা ও বিকল্প দৃষ্টিভঙ্গি দিয়েছে'],
+ ['AI ব্যবহারে স্বচ্ছতা','AI ব্যবহারের ধরন জানিয়েছে ও তথ্য যাচাই করেছে']
+];
+const rubricRoot=document.getElementById('rubrics');
+criteria.forEach((c,i)=>{
+ const row=document.createElement('div');row.className='rubric-row';
+ row.innerHTML='<div><b>'+c[0]+'</b><div class="muted small">'+c[1]+'</div></div><select aria-label="'+c[0]+' স্কোর" data-score="'+i+'"><option value="0">০ — দেখা যায়নি</option><option value="1">১ — সীমিত</option><option value="2">২ — আংশিক</option><option value="3">৩ — ভালো</option><option value="4">৪ — খুব ভালো</option></select>';
+ rubricRoot.appendChild(row);
+});
+function updateScores(){let total=0;document.querySelectorAll('[data-score]').forEach(s=>total+=Number(s.value));document.getElementById('totalScore').textContent=total;document.getElementById('scoreMeter').style.width=(total/20*100)+'%';}
+document.querySelectorAll('[data-score]').forEach(s=>s.addEventListener('change',updateScores));
+document.getElementById('resetScores').addEventListener('click',()=>{document.querySelectorAll('[data-score]').forEach(s=>s.value='0');updateScores();});
+document.getElementById('makeDisclosure').addEventListener('click',()=>{
+ const use=document.getElementById('aiUse').value;const verify=document.getElementById('verify').value.trim();
+ const el=document.getElementById('disclosureResult');
+ el.innerHTML='<b>আমার AI ব্যবহারের ঘোষণা</b><p>এই কাজে AI ব্যবহারের ধরন: '+use+'.</p><p>তথ্য যাচাইয়ের পদ্ধতি: '+(verify||'আমি কীভাবে তথ্য যাচাই করেছি, তা এখনো লিখিনি।')+'</p><button class="btn secondary" id="copyDisclosure">ঘোষণা কপি করো</button>';
+ el.classList.add('show');
+ document.getElementById('copyDisclosure').addEventListener('click',async()=>{const text='আমার AI ব্যবহারের ঘোষণা\\nএই কাজে AI ব্যবহারের ধরন: '+use+'.\\nতথ্য যাচাইয়ের পদ্ধতি: '+(verify||'এখনো উল্লেখ করিনি।');try{await navigator.clipboard.writeText(text);document.getElementById('copyDisclosure').textContent='কপি হয়েছে';}catch(e){document.getElementById('copyDisclosure').textContent='টেক্সট নির্বাচন করে কপি করুন';}});
+});
+document.getElementById('trainingProgress').addEventListener('click',()=>{
+ const checks=[...document.querySelectorAll('#trainingChecks input')];const n=checks.filter(c=>c.checked).length;
+ const msg=n===5?'চমৎকার—এই demo-র সব প্রস্তুতি-ক্ষেত্র চিহ্নিত করেছেন। বাস্তব প্রশিক্ষণ ও প্রতিষ্ঠানের নীতিমালা অনুসরণও জরুরি.':n>=3?'ভালো শুরু। বাকি বিষয়গুলোর জন্য প্রশিক্ষণ বা সহকর্মীর সহায়তা পরিকল্পনা করুন.':'এগুলোকে শেখার অগ্রাধিকার হিসেবে নিন। AI-এর নির্ভুলতা, গোপনীয়তা ও ন্যায্য মূল্যায়ন দিয়ে শুরু করতে পারেন.';
+ const el=document.getElementById('trainingResult');el.innerHTML='<b>আপনার self-check: '+n+'/5</b><p>'+msg+'</p>';el.classList.add('show');
+});
+updateScores();
+</script>
+</body>
+</html>
